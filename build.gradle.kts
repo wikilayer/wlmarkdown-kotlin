@@ -31,7 +31,7 @@ repositories {
 dependencies {
     api("org.commonmark:commonmark:0.33.0")
     api("org.commonmark:commonmark-ext-autolink:0.33.0")
-    api("org.commonmark:commonmark-ext-gfm-tables:0.32.0")
+    api("org.commonmark:commonmark-ext-gfm-tables:0.33.0")
     api("org.commonmark:commonmark-ext-gfm-strikethrough:0.32.0")
     api("org.commonmark:commonmark-ext-task-list-items:0.33.0")
     // Found is @Serializable, so whoever holds one needs the annotations on their
