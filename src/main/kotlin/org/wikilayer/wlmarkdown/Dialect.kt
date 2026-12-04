@@ -58,7 +58,7 @@ class Dialect {
     fun scheme(destination: String): String? = schemeIn(destination).ifEmpty { null }
 
     internal fun schemeIn(destination: String): String =
-        rules.refSchemes.firstOrNull { destination.startsWith("$it:") } ?: ""
+        rules.refSchemes.firstOrNull { destination.startsWith("$it:") }.orEmpty()
 
     private companion object {
         val written: Rules = read()

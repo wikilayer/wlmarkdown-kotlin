@@ -5,7 +5,7 @@ import org.commonmark.node.Link
 import org.commonmark.node.Node
 
 internal class Gathering(
-    private val reading: Reading,
+    reading: Reading,
 ) {
     private val dialect = reading.dialect
     private val scan = reading.scan

@@ -85,15 +85,15 @@ internal fun Dialect.asWritten(
 
 internal fun inlineLines(paragraph: Paragraph): List<List<Node>> {
     val written = mutableListOf<List<Node>>()
-    var line = mutableListOf<Node>()
+    val line = mutableListOf<Node>()
     for (child in paragraph.children()) {
         if (child is SoftLineBreak || child is HardLineBreak) {
-            written.add(line)
-            line = mutableListOf()
+            written.add(line.toList())
+            line.clear()
         } else {
             line.add(child)
         }
     }
-    written.add(line)
+    written.add(line.toList())
     return written
 }

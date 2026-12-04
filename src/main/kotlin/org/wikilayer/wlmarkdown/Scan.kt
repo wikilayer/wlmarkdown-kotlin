@@ -12,7 +12,7 @@ internal class Scan(
         paragraph.sourceSpans.map { source.substring(it.inputIndex, it.inputIndex + it.length) }
 
     fun openingLine(quote: BlockQuote): String =
-        (quote.firstChild as? Paragraph)?.let { rawLines(it).firstOrNull() } ?: ""
+        (quote.firstChild as? Paragraph)?.let { rawLines(it).firstOrNull() }.orEmpty()
 
     fun isWritten(link: Link): Boolean =
         link.sourceSpans.firstOrNull()?.let { source.startsWith("[", it.inputIndex) } ?: false

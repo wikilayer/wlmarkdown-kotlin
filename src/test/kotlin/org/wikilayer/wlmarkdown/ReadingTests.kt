@@ -37,7 +37,15 @@ class ReadingTests {
 
     @Test
     fun `what an ordinary quote hides is not a construct`() {
-        val (outer, reading) = quoteIn("> Plain quoted words.\n>\n> > [!MAP]\n> > 44.7866, 20.4489\n")
+        val (outer, reading) =
+            quoteIn(
+                """
+                > Plain quoted words.
+                >
+                > > [!MAP]
+                > > 44.7866, 20.4489
+                """.trimIndent() + "\n",
+            )
         val inner = outer.children().filterIsInstance<BlockQuote>()
 
         assertThat(inner).describedAs("the source of this test no longer nests a quote").hasSize(1)
@@ -76,7 +84,12 @@ class ReadingTests {
 
     @Test
     fun `a host that parses with the dialect's own parser gets the same answers`() {
-        val source = "> [!MAP]\n> 44.7866, 20.4489\n> Belgrade\n"
+        val source =
+            """
+            > [!MAP]
+            > 44.7866, 20.4489
+            > Belgrade
+            """.trimIndent() + "\n"
         val dialect = Dialect()
         val parsed = dialect.parser().parse(source)
         val quote = parsed.children().filterIsInstance<BlockQuote>().first()
