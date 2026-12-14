@@ -1,4 +1,5 @@
 .DEFAULT_GOAL := build
+SHELL := /bin/bash
 
 .PHONY: install-tools format lint comments test-build test docs build publish publish-local publish-check
 
@@ -11,8 +12,13 @@ format:
 comments:
 	commentcensor src
 
+# detekt reports code it could not compile only as a line in its output and still passes,
+# so it runs every time, never from the cache, and that line fails the lint.
 lint: comments
-	./gradlew ktlintCheck detektMain detektTest
+	./gradlew ktlintCheck
+	mkdir -p build
+	set -o pipefail; ./gradlew detektMain --rerun detektTest --rerun 2>&1 | tee build/detekt.log
+	! grep "compiler errors found during analysis" build/detekt.log
 
 test-build:
 	./gradlew compileKotlin compileTestKotlin

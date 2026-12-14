@@ -3,6 +3,7 @@ package org.wikilayer.wlmarkdown
 import com.charleskorn.kaml.Yaml
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.commonmark.ext.autolink.AutolinkExtension
 import org.commonmark.ext.gfm.strikethrough.StrikethroughExtension
 import org.commonmark.ext.gfm.tables.TablesExtension
@@ -81,7 +82,7 @@ class Dialect {
                 requireNotNull(Dialect::class.java.getResourceAsStream("/rules.yaml")) {
                     "rules.yaml is not on the classpath, so the dialect knows nothing"
                 }.use { it.readBytes().decodeToString() }
-            return Yaml.default.decodeFromString(Rules.serializer(), spoken)
+            return Yaml.default.decodeFromString(serializer<Rules>(), spoken)
         }
     }
 }

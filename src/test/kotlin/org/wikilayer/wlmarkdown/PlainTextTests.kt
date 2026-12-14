@@ -2,6 +2,7 @@ package org.wikilayer.wlmarkdown
 
 import com.charleskorn.kaml.Yaml
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.DynamicTest
 import org.junit.jupiter.api.Test
@@ -36,6 +37,6 @@ class PlainTextTests {
     private companion object {
         val cases: List<Case> =
             requireNotNull(PlainTextTests::class.java.getResourceAsStream("/plain_text.yaml"))
-                .use { Yaml.default.decodeFromString(Corpus.serializer(), it.readBytes().decodeToString()).cases }
+                .use { Yaml.default.decodeFromString(serializer<Corpus>(), it.readBytes().decodeToString()).cases }
     }
 }

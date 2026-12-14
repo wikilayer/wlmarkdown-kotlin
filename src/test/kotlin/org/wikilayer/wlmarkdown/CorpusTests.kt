@@ -2,6 +2,7 @@ package org.wikilayer.wlmarkdown
 
 import com.charleskorn.kaml.Yaml
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.assertj.core.api.Assertions.assertThat
 import org.commonmark.node.BlockQuote
 import org.junit.jupiter.api.DynamicTest
@@ -29,7 +30,7 @@ class CorpusTests {
             requireNotNull(javaClass.getResourceAsStream("/dialect.yaml")) {
                 "the corpus every port answers to is unreadable"
             }.use { it.readBytes().decodeToString() }
-        return Yaml.default.decodeFromString(Corpus.serializer(), written)
+        return Yaml.default.decodeFromString(serializer<Corpus>(), written)
     }
 
     @Test

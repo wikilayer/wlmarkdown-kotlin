@@ -4,6 +4,7 @@ import com.charleskorn.kaml.Yaml
 import com.charleskorn.kaml.YamlConfiguration
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
+import kotlinx.serialization.serializer
 import org.assertj.core.api.Assertions.assertThat
 import org.junit.jupiter.api.Test
 
@@ -23,7 +24,7 @@ class DialectTests {
                 "the rules every port answers to are unreadable"
             }.use { it.readBytes().decodeToString() }
         val lenient = Yaml(configuration = YamlConfiguration(strictMode = false))
-        return lenient.decodeFromString(Written.serializer(), spoken)
+        return lenient.decodeFromString(serializer<Written>(), spoken)
     }
 
     @Test
