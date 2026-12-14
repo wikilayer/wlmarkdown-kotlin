@@ -12,8 +12,6 @@ format:
 comments:
 	commentcensor src
 
-# detekt reports code it could not compile only as a line in its output and still passes,
-# so it runs every time, never from the cache, and that line fails the lint.
 lint: comments
 	./gradlew ktlintCheck
 	mkdir -p build
