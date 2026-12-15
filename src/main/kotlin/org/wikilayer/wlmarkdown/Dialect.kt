@@ -82,7 +82,7 @@ class Dialect {
                 requireNotNull(Dialect::class.java.getResourceAsStream("/rules.yaml")) {
                     "rules.yaml is not on the classpath, so the dialect knows nothing"
                 }.use { it.readBytes().decodeToString() }
-            return Yaml.default.decodeFromString(serializer<Rules>(), spoken)
+            return Yaml.decodeFromString(serializer<Rules>(), spoken)
         }
     }
 }

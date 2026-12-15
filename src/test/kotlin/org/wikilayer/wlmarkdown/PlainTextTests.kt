@@ -37,6 +37,6 @@ class PlainTextTests {
     private companion object {
         val cases: List<Case> =
             requireNotNull(PlainTextTests::class.java.getResourceAsStream("/plain_text.yaml"))
-                .use { Yaml.default.decodeFromString(serializer<Corpus>(), it.readBytes().decodeToString()).cases }
+                .use { Yaml.decodeFromString(serializer<Corpus>(), it.readBytes().decodeToString()).cases }
     }
 }

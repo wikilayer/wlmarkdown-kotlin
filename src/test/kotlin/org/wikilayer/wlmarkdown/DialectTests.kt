@@ -1,7 +1,6 @@
 package org.wikilayer.wlmarkdown
 
 import com.charleskorn.kaml.Yaml
-import com.charleskorn.kaml.YamlConfiguration
 import kotlinx.serialization.SerialName
 import kotlinx.serialization.Serializable
 import kotlinx.serialization.serializer
@@ -23,7 +22,7 @@ class DialectTests {
             requireNotNull(javaClass.getResourceAsStream("/rules.yaml")) {
                 "the rules every port answers to are unreadable"
             }.use { it.readBytes().decodeToString() }
-        val lenient = Yaml(configuration = YamlConfiguration(strictMode = false))
+        val lenient = Yaml { strictMode = false }
         return lenient.decodeFromString(serializer<Written>(), spoken)
     }
 

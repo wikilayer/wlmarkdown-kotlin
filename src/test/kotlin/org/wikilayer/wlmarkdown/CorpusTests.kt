@@ -30,7 +30,7 @@ class CorpusTests {
             requireNotNull(javaClass.getResourceAsStream("/dialect.yaml")) {
                 "the corpus every port answers to is unreadable"
             }.use { it.readBytes().decodeToString() }
-        return Yaml.default.decodeFromString(serializer<Corpus>(), written)
+        return Yaml.decodeFromString(serializer<Corpus>(), written)
     }
 
     @Test
